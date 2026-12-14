@@ -2,6 +2,8 @@
 
 Quantum Learnathon · **Track 06 · Quantum Random Number Generation (QRNG)**
 
+**Live demo:** https://clockwork-vs-quantum.vercel.app · **Notebook:** [`notebook/clockwork_vs_quantum_qrng.ipynb`](notebook/clockwork_vs_quantum_qrng.ipynb)
+
 An interactive explainer that contrasts classical pseudo-random number generators (PRNGs) with quantum randomness. It's a single page with five sections:
 
 1. **Clockwork (PRNG lab).** A linear congruential generator `x_{n+1} = (a·x_n + c) mod m` with live dials, worked arithmetic, cycle detection and a same-seed replay. Consecutive pairs land on straight lines, and a 3D view of IBM's RANDU rotates to reveal that every triple sits on one of **15 planes**.
@@ -21,6 +23,19 @@ npm test         # 23 unit tests for the maths in src/lib
 npm run build    # static site in dist/
 ```
 
+## Companion notebook (Qiskit)
+
+[`notebook/clockwork_vs_quantum_qrng.ipynb`](notebook/clockwork_vs_quantum_qrng.ipynb) runs the same four experiments in Python with **Qiskit**: the QRNG is a real `QuantumCircuit` (`H` or `Ry(θ)` plus measurement) executed on `AerSimulator`, shown with a circuit diagram, statevector, **Bloch sphere** and measurement histogram. **ipywidgets** sliders let you explore your own LCG and an imperfect beam splitter. It also shows that the simulator's sampler is itself seedable, which is why real QRNG hardware matters.
+
+The notebook is saved with all outputs, so it can be read without running it. To run it:
+
+```bash
+pip install -r notebook/requirements.txt
+jupyter notebook notebook/clockwork_vs_quantum_qrng.ipynb
+```
+
+On Kaggle or Colab, upload the notebook and choose **Run all**; the first cell installs anything missing.
+
 ## Deploy to Vercel
 
 The build is fully static, so Vercel detects Vite automatically: import the repo, or run `npx vercel` from this folder and accept the defaults (build `npm run build`, output `dist`).
@@ -35,6 +50,7 @@ src/lib/        pure maths, unit-tested with Vitest
   crack.js      LCG parameter recovery from raw outputs
 src/sections/   one component per page section
 src/components/ canvas charts, 3D scenes (react-three-fiber), circuit diagram
+notebook/       Qiskit + ipywidgets companion notebook
 ```
 
 Stack: React 19, Vite, Three.js via @react-three/fiber and drei, Vitest.

@@ -1,0 +1,6 @@
+qiskit>=1.0
+qiskit-aer>=0.14
+matplotlib>=3.7
+numpy>=1.24
+ipywidgets>=8.0
+pylatexenc>=2.10
